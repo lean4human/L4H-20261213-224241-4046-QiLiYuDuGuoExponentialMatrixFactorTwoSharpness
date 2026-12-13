@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both dimensions can be one. Empty dimensions, zero entries and zero arguments are excluded.",
+      "clause": "matrix-domain-and-sums",
+      "conclusion": "The sums in the inequality use exactly the row totals, column totals and individual entries of Theorem 3.1.",
+      "definitions": "Fin m and Fin n give the row and column ranges. The sums over the free column and row indices define the respective row and column totals.",
+      "dependencies": "Printed page 2 supplies the index ranges and row and column sums. Lean uses Mathlib finite indices, real matrices and finite sums.",
+      "hypotheses": "Each entry is strictly positive. Both dimensions are positive and the real argument is strictly positive.",
+      "nonvacuity": "The one-by-one matrix with sole entry one and argument one meets the hypotheses.",
+      "quantifiers": "For every pair of positive natural dimensions, every real matrix of that shape, and every positive real argument.",
+      "scope_and_credit": "These definitions and hypotheses come from Theorem 3.1 of the five-author 2019 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is weak and permits equality. There is no upper bound or normalization on entries.",
+      "clause": "uniform-coefficient-inequality",
+      "conclusion": "The manuscript places the row and column sums on the greater side. Lean puts the coefficient times the double entry sum on the left of less than or equal to.",
+      "definitions": "Each summand is the reciprocal of the real exponential of the argument divided by the relevant entry or total, minus one, with the subtraction inside the denominator.",
+      "dependencies": "Theorem 3.1 and Equation (3.1) specify the summands. Section 6.3 designates the coefficient on the double sum as the one allowed to vary.",
+      "hypotheses": "Positive finite sizes and positive entries give positive row and column totals. The positive argument makes all three kinds of denominator positive.",
+      "nonvacuity": "At dimensions one and one, with entry and argument both one, the double entry sum is strictly positive and the two totals contribute twice that sum.",
+      "quantifiers": "The real coefficient is fixed before the universal quantifiers over dimensions, matrices and arguments.",
+      "scope_and_credit": "The coefficient predicate applies solely to the form of Equation (3.1) singled out in the 2019 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient two is included. In the one-by-one case the two sides are equal.",
+      "clause": "two-is-admissible",
+      "conclusion": "The coefficient two works uniformly, as established by Equation (3.1).",
+      "definitions": "The first conjunct applies qiGuoCoefficientValid to two.",
+      "dependencies": "Theorem 3.1 on printed page 2 supplies the bound. The fixed Trureturing theorem gives it in the zero-exponent specialization.",
+      "hypotheses": "The positive dimensions, entries and real argument are exactly those in the predicate.",
+      "nonvacuity": "The one-by-one instance meets every hypothesis and has a positive entry sum.",
+      "quantifiers": "Substitute two for the coefficient while retaining all universal quantifiers of the predicate.",
+      "scope_and_credit": "The five authors proved admissibility in the 2019 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictness applies to the threshold on the coefficient. Admissibility at exactly two is the first conjunct.",
+      "clause": "every-larger-coefficient-fails",
+      "conclusion": "The sharpness direction answers yes to the first question in Section 6.3 and no to its equivalent question about replacing two by a larger constant.",
+      "definitions": "The second conjunct of wishpool_target_prop quantifies over the larger coefficients and negates qiGuoCoefficientValid at each one.",
+      "dependencies": "Section 6.3 supplies the question and Equation (3.1) supplies its domain. The fixed upstream equivalence at exponent zero bounds every admissible real coefficient by two.",
+      "hypotheses": "The coefficient exceeds two and any instance used to refute validity lies in the original positive domain.",
+      "nonvacuity": "Every larger coefficient fails on the one-by-one matrix with entry one and argument one because its entry sum is positive and the row and column sum is exactly twice that entry sum.",
+      "quantifiers": "For every real coefficient strictly above two, negate the entire uniform validity predicate. Failure on one legal instance suffices for each such coefficient.",
+      "scope_and_credit": "The question is due to all five 2019 authors. The later two-author parameter problem has a separate source, and Trureturing provides the cited complete formal solution by specialization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "956109c619f223110a45d617ba4dd02f73691341d513b38644de0f051c3becee",
+  "repository": "lean4human/L4H-20261213-224241-4046-QiLiYuDuGuoExponentialMatrixFactorTwoSharpness",
+  "reviewer_operation": "site-review-F8bpVWGv_x599iK5okWMD55Aus1YrN0jfyPoCQXJviU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem 3.1 supplies the entire matrix inequality and its quantified domain, including the admissibility of two. Section 6.3 asks whether any larger constant can replace that same two. The frozen Lean conjuncts preserve both assertions, and the shared predicate preserves every original hypothesis and summand. The registered proof specializes the separately sourced full parameter classification at exponent zero.",
+  "source_digest": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf",
+  "target_id": "proposition"
+}

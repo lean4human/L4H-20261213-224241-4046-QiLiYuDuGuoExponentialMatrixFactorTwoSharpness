@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be arbitrary positive integers, let $\\mu=(\\mu_{ij})\\in\\mathbb{R}^{m\\times n}$ have $\\mu_{ij}>0$ for all $1\\le i\\le m$ and $1\\le j\\le n$, and let $x>0$ be real. The row sums and column sums are given by\n\n$$\n\\nu_i=\\sum_{j=1}^{n}\\mu_{ij},\\qquad\n\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}.\n$$",
+      "id": "matrix-domain-and-sums",
+      "lean_fragment": "  ∀ (m n : ℕ), 0 < m → 0 < n →\n    ∀ (μ : Matrix (Fin m) (Fin n) ℝ), (∀ i j, 0 < μ i j) →\n    ∀ (x : ℝ), 0 < x →\n      c * (∑ i, ∑ j, 1 / (Real.exp (x / μ i j) - 1)) ≤\n        (∑ i, 1 / (Real.exp (x / (∑ j, μ i j)) - 1)) +\n        (∑ j, 1 / (Real.exp (x / (∑ i, μ i j)) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call a real coefficient $c$ admissible if the following inequality holds for every choice of dimensions, matrix, and $x$ specified below.\n\n$$\n\\begin{aligned}\n&\\sum_{i=1}^{m}\\frac{1}{e^{x/\\nu_i}-1}\n  +\\sum_{j=1}^{n}\\frac{1}{e^{x/\\tau_j}-1}\\\\\n&\\qquad\\ge c\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{x/\\mu_{ij}}-1}.\n\\end{aligned}\n$$",
+      "id": "uniform-coefficient-inequality",
+      "lean_fragment": "def qiGuoCoefficientValid (c : ℝ) : Prop :=\n  ∀ (m n : ℕ), 0 < m → 0 < n →\n    ∀ (μ : Matrix (Fin m) (Fin n) ℝ), (∀ i j, 0 < μ i j) →\n    ∀ (x : ℝ), 0 < x →\n      c * (∑ i, ∑ j, 1 / (Real.exp (x / μ i j) - 1)) ≤\n        (∑ i, 1 / (Real.exp (x / (∑ j, μ i j)) - 1)) +\n        (∑ j, 1 / (Real.exp (x / (∑ i, μ i j)) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 3.1 establishes admissibility of $2$.",
+      "id": "two-is-admissible",
+      "lean_fragment": "qiGuoCoefficientValid 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 6.3 asks whether this bound is sharp. The proposition to prove or disprove is that $2$ is admissible and every real $c>2$ fails to be admissible.",
+      "id": "every-larger-coefficient-fails",
+      "lean_fragment": "  qiGuoCoefficientValid 2 ∧\n    ∀ (c : ℝ), 2 < c → ¬ qiGuoCoefficientValid c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94c5d40e05f986be7df5ca0ecca6046292ff1408",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the original sharpness question by stating that two is admissible and that every larger real coefficient fails somewhere in the same domain. The proof specializes the formalized parameter classification to exponent zero.",
+      "credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo proved the bound with coefficient two in Theorem 3.1 and asked about sharpness in Section 6.3 of their 2019 preprint. The later Trureturing formalization of the full parameter range supplies a proof through its zero-exponent case.",
+      "motivation": "The paper bounds an exponential sum over matrix entries by the corresponding sums over rows and columns. The authors ask whether the coefficient two can be increased while the bound continues to hold for every allowed matrix and positive argument.",
+      "statement": "Call a real coefficient $c$ admissible if the following inequality holds for every choice of dimensions, matrix, and $x$ specified below.\n\n$$\n\\begin{aligned}\n&\\sum_{i=1}^{m}\\frac{1}{e^{x/\\nu_i}-1}\n  +\\sum_{j=1}^{n}\\frac{1}{e^{x/\\tau_j}-1}\\\\\n&\\qquad\\ge c\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{x/\\mu_{ij}}-1}.\n\\end{aligned}\n$$\n\nTheorem 3.1 establishes admissibility of $2$. Section 6.3 asks whether this bound is sharp. The proposition to prove or disprove is that $2$ is admissible and every real $c>2$ fails to be admissible.",
+      "title": "Sharpness of the factor two in the exponential matrix inequality of Qi and coauthors"
+    },
+    "zh": {
+      "contribution": "Lean 目标将原问写为系数二可取，且同一定义域内每个更大的实系数都有反例。候选证明把已形式化的参数分类专门化到指数为零的情形。",
+      "credit": "Feng Qi、Wen-Hui Li、Shu-Bin Yu、Xin-Yu Du 和 Bai-Ni Guo 在 2019 年预印本的定理 3.1 中证明系数二可取，并在第 6.3 节提出尖锐性问题。Trureturing 后来形式化了完整的参数范围，其中指数取零的情形给出本题的证明。",
+      "motivation": "论文用行和与列和对应的指数函数求和控制逐个矩阵元素的指数函数求和。作者问，在所有允许的矩阵和正实参数上都成立的前提下，系数二能否增大。",
+      "statement": "若下列不等式对满足给定假设的每组维数、矩阵和 $x$ 都成立，则称实系数 $c$ 为可取的。\n\n$$\n\\begin{aligned}\n&\\sum_{i=1}^{m}\\frac{1}{e^{x/\\nu_i}-1}\n  +\\sum_{j=1}^{n}\\frac{1}{e^{x/\\tau_j}-1}\\\\\n&\\qquad\\ge c\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{x/\\mu_{ij}}-1}.\n\\end{aligned}\n$$\n\n定理 3.1 已证明 $2$ 可取。第 6.3 节询问这个界是否尖锐。待证明或否证的命题为 $2$ 可取，且每个实数 $c>2$ 均不可取。",
+      "title": "齐等人的指数矩阵不等式中系数二的尖锐性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-224241-4046-QiLiYuDuGuoExponentialMatrixFactorTwoSharpness",
+  "review_scope": {
+    "boundary_cases": "Sizes one by one are included. The domain excludes zero dimensions, entries and arguments. Equality at coefficient two is allowed.",
+    "correspondence": {
+      "conclusion": "Two is admissible and every larger real coefficient fails to be admissible.",
+      "correspondence": "The matrix predicate writes the source comparison with its sides exchanged. The first conjunct records Theorem 3.1 and the second records the affirmative sharpness proposition from Section 6.3.",
+      "definitions": "Admissibility requires the inequality for every allowed instance. Its row sums run over columns and its column sums run over rows.",
+      "hypotheses": "The dimensions are arbitrary positive integers, the real matrix is entrywise strictly positive, and the real argument is strictly positive.",
+      "reviewer": "site-review-F8bpVWGv_x599iK5okWMD55Aus1YrN0jfyPoCQXJviU",
+      "scope": "The registered proposition concerns the 2019 one-coefficient question. The separately sourced 2020 question in F9E0 varies the summand exponent as well as the coefficient.",
+      "source_statement": "The five-author arXiv:1911.05883v1 preprint asks in Section 6.3 on printed page 8 whether the factor two of Equation (3.1) is sharp. Theorem 3.1 and its equation are on printed page 2."
+    },
+    "dependencies": "Equation (3.1) and Theorem 3.1 give the inequality and its attainment as a uniform coefficient. Trureturing Result.result at exponent zero gives the full admissible range needed for the proof.",
+    "domains": "All positive rectangular sizes, real matrices with strictly positive entries, strictly positive real arguments, and real coefficients.",
+    "nonvacuity": "The one-by-one matrix with entry one and argument one attains the factor two and refutes validity of each larger coefficient.",
+    "preparer": "site-publication-94c5d40e05f986be7df5ca0ecca6046292ff1408",
+    "reviewer": "site-review-F8bpVWGv_x599iK5okWMD55Aus1YrN0jfyPoCQXJviU",
+    "source_sha256": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf",
+    "target_digest": "8139650cb211ce2d3c540957bd9d40ae0b571573cab48f6688e64aa50b7e3982"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Wen-Hui Li",
+      "Shu-Bin Yu",
+      "Xin-Yu Du",
+      "Bai-Ni Guo"
+    ],
+    "locator": "Printed page 8, Section 6.3, “Third open problem,” on the sharpness of Equation (3.1).",
+    "path": "README.md",
+    "prior_credit": "Qi, Li, Yu, Du, and Guo proved Equation (3.1) at coefficient two in Theorem 3.1 and asked for sharpness in Section 6.3. The later Trureturing formalization gives the full parameter classification. Its zero-exponent case proves the sharpness claim on the whole original domain.",
+    "revision": "94c5d40e05f986be7df5ca0ecca6046292ff1408",
+    "sha256": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf"
+  },
+  "source_digest": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf",
+  "sources": {
+    "README.md": {
+      "sha256": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The coefficient works uniformly in the matrix inequality of Theorem 3.1. -/\ndef qiGuoCoefficientValid (c : ℝ) : Prop :=\n  ∀ (m n : ℕ), 0 < m → 0 < n →\n    ∀ (μ : Matrix (Fin m) (Fin n) ℝ), (∀ i j, 0 < μ i j) →\n    ∀ (x : ℝ), 0 < x →\n      c * (∑ i, ∑ j, 1 / (Real.exp (x / μ i j) - 1)) ≤\n        (∑ i, 1 / (Real.exp (x / (∑ j, μ i j)) - 1)) +\n        (∑ j, 1 / (Real.exp (x / (∑ i, μ i j)) - 1))\n\n/-- The coefficient two is sharp in the uniform inequality. -/\ndef wishpool_target_prop : Prop :=\n  qiGuoCoefficientValid 2 ∧\n    ∀ (c : ℝ), 2 < c → ¬ qiGuoCoefficientValid c\n",
+    "state": "preparing",
+    "target_digest": "8139650cb211ce2d3c540957bd9d40ae0b571573cab48f6688e64aa50b7e3982"
+  },
+  "target_id": "proposition"
+}
