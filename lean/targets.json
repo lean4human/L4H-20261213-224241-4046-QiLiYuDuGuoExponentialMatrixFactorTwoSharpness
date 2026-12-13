@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8139650cb211ce2d3c540957bd9d40ae0b571573cab48f6688e64aa50b7e3982",
-      "source": {
-        "revision": "94c5d40e05f986be7df5ca0ecca6046292ff1408",
-        "path": "README.md",
-        "sha256": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf",
-        "authors": [
-          "Feng Qi",
-          "Wen-Hui Li",
-          "Shu-Bin Yu",
-          "Xin-Yu Du",
-          "Bai-Ni Guo"
-        ],
-        "locator": "Printed page 8, Section 6.3, “Third open problem,” on the sharpness of Equation (3.1).",
-        "prior_credit": "Qi, Li, Yu, Du, and Guo proved Equation (3.1) at coefficient two in Theorem 3.1 and asked for sharpness in Section 6.3. The later Trureturing formalization gives the full parameter classification. Its zero-exponent case proves the sharpness claim on the whole original domain."
-      },
       "reading": {
         "en": {
           "statement": "Call a real coefficient $c$ admissible if the following inequality holds for every choice of dimensions, matrix, and $x$ specified below.\n\n$$\n\\begin{aligned}\n&\\sum_{i=1}^{m}\\frac{1}{e^{x/\\nu_i}-1}\n  +\\sum_{j=1}^{n}\\frac{1}{e^{x/\\tau_j}-1}\\\\\n&\\qquad\\ge c\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{x/\\mu_{ij}}-1}.\n\\end{aligned}\n$$\n\nTheorem 3.1 establishes admissibility of $2$. Section 6.3 asks whether this bound is sharp. The proposition to prove or disprove is that $2$ is admissible and every real $c>2$ fails to be admissible.",
@@ -39,7 +23,47 @@
           "title": "齐等人的指数矩阵不等式中系数二的尖锐性",
           "value": "判定对所有正维矩阵成立的指数不等式能否通过增大右端系数而加强。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Sizes one by one are included. The domain excludes zero dimensions, entries and arguments. Equality at coefficient two is allowed.",
+        "correspondence": {
+          "conclusion": "Two is admissible and every larger real coefficient fails to be admissible.",
+          "correspondence": "The matrix predicate writes the source comparison with its sides exchanged. The first conjunct records Theorem 3.1 and the second records the affirmative sharpness proposition from Section 6.3.",
+          "definitions": "Admissibility requires the inequality for every allowed instance. Its row sums run over columns and its column sums run over rows.",
+          "hypotheses": "The dimensions are arbitrary positive integers, the real matrix is entrywise strictly positive, and the real argument is strictly positive.",
+          "reviewer": "site-review-F8bpVWGv_x599iK5okWMD55Aus1YrN0jfyPoCQXJviU",
+          "scope": "The registered proposition concerns the 2019 one-coefficient question. The separately sourced 2020 question in F9E0 varies the summand exponent as well as the coefficient.",
+          "source_statement": "The five-author arXiv:1911.05883v1 preprint asks in Section 6.3 on printed page 8 whether the factor two of Equation (3.1) is sharp. Theorem 3.1 and its equation are on printed page 2."
+        },
+        "dependencies": "Equation (3.1) and Theorem 3.1 give the inequality and its attainment as a uniform coefficient. Trureturing Result.result at exponent zero gives the full admissible range needed for the proof.",
+        "domains": "All positive rectangular sizes, real matrices with strictly positive entries, strictly positive real arguments, and real coefficients.",
+        "evidence": {
+          "audit_sha256": "01fe385126dfc51590ac498a14f33912367d9f6674c329b4cfdc702989fe1c62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "956109c619f223110a45d617ba4dd02f73691341d513b38644de0f051c3becee"
+        },
+        "nonvacuity": "The one-by-one matrix with entry one and argument one attains the factor two and refutes validity of each larger coefficient.",
+        "preparer": "site-publication-94c5d40e05f986be7df5ca0ecca6046292ff1408",
+        "reviewer": "site-review-F8bpVWGv_x599iK5okWMD55Aus1YrN0jfyPoCQXJviU",
+        "source_sha256": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf",
+        "target_digest": "8139650cb211ce2d3c540957bd9d40ae0b571573cab48f6688e64aa50b7e3982"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Printed page 8, Section 6.3, “Third open problem,” on the sharpness of Equation (3.1).",
+        "path": "README.md",
+        "prior_credit": "Qi, Li, Yu, Du, and Guo proved Equation (3.1) at coefficient two in Theorem 3.1 and asked for sharpness in Section 6.3. The later Trureturing formalization gives the full parameter classification. Its zero-exponent case proves the sharpness claim on the whole original domain.",
+        "revision": "94c5d40e05f986be7df5ca0ecca6046292ff1408",
+        "sha256": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf"
+      },
+      "state": "ready",
+      "target_digest": "8139650cb211ce2d3c540957bd9d40ae0b571573cab48f6688e64aa50b7e3982"
     }
   }
 }
