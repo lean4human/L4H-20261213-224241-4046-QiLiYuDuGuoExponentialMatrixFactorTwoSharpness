@@ -9,5 +9,37 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-224241-4046-QiLiYuDuGuoExponentialMatrixFactorTwoSharpness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8139650cb211ce2d3c540957bd9d40ae0b571573cab48f6688e64aa50b7e3982",
+      "source": {
+        "revision": "94c5d40e05f986be7df5ca0ecca6046292ff1408",
+        "path": "README.md",
+        "sha256": "3d84cddbb849c7400c2c040622e9ab916a5928be29cafe29e9298640df018eaf",
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Printed page 8, Section 6.3, “Third open problem,” on the sharpness of Equation (3.1).",
+        "prior_credit": "Qi, Li, Yu, Du, and Guo proved Equation (3.1) at coefficient two in Theorem 3.1 and asked for sharpness in Section 6.3. The later Trureturing formalization gives the full parameter classification. Its zero-exponent case proves the sharpness claim on the whole original domain."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call a real coefficient $c$ admissible if the following inequality holds for every choice of dimensions, matrix, and $x$ specified below.\n\n$$\n\\begin{aligned}\n&\\sum_{i=1}^{m}\\frac{1}{e^{x/\\nu_i}-1}\n  +\\sum_{j=1}^{n}\\frac{1}{e^{x/\\tau_j}-1}\\\\\n&\\qquad\\ge c\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{x/\\mu_{ij}}-1}.\n\\end{aligned}\n$$\n\nTheorem 3.1 establishes admissibility of $2$. Section 6.3 asks whether this bound is sharp. The proposition to prove or disprove is that $2$ is admissible and every real $c>2$ fails to be admissible.",
+          "title": "Sharpness of the factor two in the exponential matrix inequality of Qi and coauthors",
+          "value": "Determines whether the universal exponential matrix bound can be strengthened by increasing its right-hand coefficient."
+        },
+        "zh": {
+          "statement": "若下列不等式对满足给定假设的每组维数、矩阵和 $x$ 都成立，则称实系数 $c$ 为可取的。\n\n$$\n\\begin{aligned}\n&\\sum_{i=1}^{m}\\frac{1}{e^{x/\\nu_i}-1}\n  +\\sum_{j=1}^{n}\\frac{1}{e^{x/\\tau_j}-1}\\\\\n&\\qquad\\ge c\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{x/\\mu_{ij}}-1}.\n\\end{aligned}\n$$\n\n定理 3.1 已证明 $2$ 可取。第 6.3 节询问这个界是否尖锐。待证明或否证的命题为 $2$ 可取，且每个实数 $c>2$ 均不可取。",
+          "title": "齐等人的指数矩阵不等式中系数二的尖锐性",
+          "value": "判定对所有正维矩阵成立的指数不等式能否通过增大右端系数而加强。"
+        }
+      }
+    }
+  }
 }
